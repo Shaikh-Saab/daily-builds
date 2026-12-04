@@ -1,0 +1,90 @@
+{
+ "date": "2026-12-04 19:06 UTC",
+ "listings": 256,
+ "sources": {
+  "Remotive": 16,
+  "RemoteOK": 0,
+  "RemoteOK error": "ConnectionError",
+  "Jobicy": 50,
+  "Arbeitnow (remote)": 23,
+  "Hacker News": 167
+ },
+ "demand": [
+  {
+   "skill": "Python",
+   "jobs": 65,
+   "share": 25.4
+  },
+  {
+   "skill": "React / web apps",
+   "jobs": 58,
+   "share": 22.7
+  },
+  {
+   "skill": "LLM / prompt engineering",
+   "jobs": 54,
+   "share": 21.1
+  },
+  {
+   "skill": "AI chatbots & assistants",
+   "jobs": 32,
+   "share": 12.5
+  },
+  {
+   "skill": "Dashboards & reporting",
+   "jobs": 29,
+   "share": 11.3
+  },
+  {
+   "skill": "Excel & Google Sheets",
+   "jobs": 25,
+   "share": 9.8
+  },
+  {
+   "skill": "Data analysis / SQL",
+   "jobs": 22,
+   "share": 8.6
+  },
+  {
+   "skill": "E-commerce / Shopify",
+   "jobs": 16,
+   "share": 6.2
+  },
+  {
+   "skill": "Workflow automation",
+   "jobs": 7,
+   "share": 2.7
+  },
+  {
+   "skill": "Web scraping & data extraction",
+   "jobs": 1,
+   "share": 0.4
+  }
+ ],
+ "ideas": [
+  {
+   "slug": "csv-to-json-studio",
+   "idea": "Data format studio: convert and validate CSV, JSON and Excel exports",
+   "skill": "Python",
+   "jobs": 65
+  },
+  {
+   "slug": "quote-builder",
+   "idea": "Quote builder for freelancers: scope, price, print-ready PDF",
+   "skill": "React / web apps",
+   "jobs": 58
+  },
+  {
+   "slug": "prompt-tester",
+   "idea": "Prompt template tester: variables, versions and a checklist score for business prompts",
+   "skill": "LLM / prompt engineering",
+   "jobs": 54
+  },
+  {
+   "slug": "faq-answer-finder",
+   "idea": "FAQ answer finder: paste a store's policies, get answers that quote the exact source line",
+   "skill": "AI chatbots & assistants",
+   "jobs": 32
+  }
+ ]
+}
