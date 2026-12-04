@@ -1,10 +1,9 @@
 {
- "date": "2026-12-04 19:06 UTC",
- "listings": 256,
+ "date": "2026-12-04 19:08 UTC",
+ "listings": 356,
  "sources": {
   "Remotive": 16,
-  "RemoteOK": 0,
-  "RemoteOK error": "ConnectionError",
+  "RemoteOK": 100,
   "Jobicy": 50,
   "Arbeitnow (remote)": 23,
   "Hacker News": 167
@@ -12,53 +11,53 @@
  "demand": [
   {
    "skill": "Python",
-   "jobs": 65,
-   "share": 25.4
-  },
-  {
-   "skill": "React / web apps",
-   "jobs": 58,
-   "share": 22.7
+   "jobs": 76,
+   "share": 21.3
   },
   {
    "skill": "LLM / prompt engineering",
-   "jobs": 54,
-   "share": 21.1
-  },
-  {
-   "skill": "AI chatbots & assistants",
-   "jobs": 32,
-   "share": 12.5
+   "jobs": 71,
+   "share": 19.9
   },
   {
    "skill": "Dashboards & reporting",
-   "jobs": 29,
-   "share": 11.3
+   "jobs": 66,
+   "share": 18.5
+  },
+  {
+   "skill": "React / web apps",
+   "jobs": 64,
+   "share": 18.0
+  },
+  {
+   "skill": "AI chatbots & assistants",
+   "jobs": 41,
+   "share": 11.5
   },
   {
    "skill": "Excel & Google Sheets",
-   "jobs": 25,
-   "share": 9.8
+   "jobs": 38,
+   "share": 10.7
   },
   {
    "skill": "Data analysis / SQL",
-   "jobs": 22,
-   "share": 8.6
+   "jobs": 33,
+   "share": 9.3
   },
   {
    "skill": "E-commerce / Shopify",
-   "jobs": 16,
-   "share": 6.2
+   "jobs": 23,
+   "share": 6.5
   },
   {
    "skill": "Workflow automation",
-   "jobs": 7,
-   "share": 2.7
+   "jobs": 8,
+   "share": 2.2
   },
   {
    "skill": "Web scraping & data extraction",
    "jobs": 1,
-   "share": 0.4
+   "share": 0.3
   }
  ],
  "ideas": [
@@ -66,25 +65,25 @@
    "slug": "csv-to-json-studio",
    "idea": "Data format studio: convert and validate CSV, JSON and Excel exports",
    "skill": "Python",
-   "jobs": 65
-  },
-  {
-   "slug": "quote-builder",
-   "idea": "Quote builder for freelancers: scope, price, print-ready PDF",
-   "skill": "React / web apps",
-   "jobs": 58
+   "jobs": 76
   },
   {
    "slug": "prompt-tester",
    "idea": "Prompt template tester: variables, versions and a checklist score for business prompts",
    "skill": "LLM / prompt engineering",
-   "jobs": 54
+   "jobs": 71
   },
   {
-   "slug": "faq-answer-finder",
-   "idea": "FAQ answer finder: paste a store's policies, get answers that quote the exact source line",
-   "skill": "AI chatbots & assistants",
-   "jobs": 32
+   "slug": "csv-dashboard",
+   "idea": "Instant CSV dashboard: drop a file, get KPIs, trends and charts in the browser",
+   "skill": "Dashboards & reporting",
+   "jobs": 66
+  },
+  {
+   "slug": "quote-builder",
+   "idea": "Quote builder for freelancers: scope, price, print-ready PDF",
+   "skill": "React / web apps",
+   "jobs": 64
   }
  ]
 }
