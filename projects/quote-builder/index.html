@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Desk</title>
+<style>
+:root{--desk:#e9e4d8;--ink:#1d2a24;--muted:#5d6a63;--line:#cfc8b8;--accent:#1f5c46;--accent-ink:#fff;--paper:#fffdf7;--field:#fffdf7;--danger:#a3261c;--warn-bg:#fbe9e5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--desk:#161a18;--ink:#e8e6dc;--muted:#a1aaa4;--line:#3a443f;--accent:#6fc7a0;--accent-ink:#0d1a14;--paper:#202622;--field:#1b201d;--danger:#ff9a8f;--warn-bg:#3a1f1b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,.serif{font-family:Georgia,"Times New Roman",serif}
+header.top{padding:20px 16px 8px;max-width:1200px;margin:0 auto}
+header.top h1{margin:0;font-size:1.7rem;letter-spacing:.01em}
+header.top p{margin:4px 0 0;color:var(--muted);max-width:60ch}
+main{display:grid;gap:20px;padding:12px 16px 40px;max-width:1200px;margin:0 auto}
+@media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.desk{border-left:4px solid var(--accent);padding-left:14px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-family:Georgia,serif;font-weight:700;font-size:1.1rem;padding:0;margin-bottom:6px}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:8px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px 10px;margin-top:2px}
+textarea{min-height:64px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.item{border-top:1px dashed var(--line);padding:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.item .desc{grid-column:1/-1}
+.item .rm{grid-column:1/-1;justify-self:start}
+button{font:inherit;cursor:pointer;border-radius:4px;padding:9px 14px;border:1px solid var(--accent);background:transparent;color:var(--accent);min-height:44px}
+button.primary{background:var(--accent);color:var(--accent-ink);font-weight:600}
+button.link{border:0;padding:4px 0;min-height:32px;text-decoration:underline;color:var(--muted)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+#errors{background:var(--warn-bg);color:var(--danger);border-left:4px solid var(--danger);padding:8px 12px;margin:0 0 14px;border-radius:2px}
+#errors:empty{display:none}
+#errors ul{margin:0;padding-left:18px}
+.sheet{background:var(--paper);border:1px solid var(--line);box-shadow:0 2px 0 var(--line),0 12px 24px -16px rgba(0,0,0,.35);padding:28px 22px;min-height:420px}
+.sheet h2{margin:0;font-size:1.9rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.sheet .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin:14px 0;padding:10px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);font-size:.9rem}
+.sheet .meta b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.sheet .party{overflow-wrap:anywhere}
+.sheet table{width:100%;border-collapse:collapse;font-size:.92rem}
+.sheet th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-bottom:1px solid var(--ink);padding:6px 4px}
+.sheet td{padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.sheet .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sums{margin:14px 0 0 auto;width:min(100%,320px);font-variant-numeric:tabular-nums}
+.sums div{display:flex;justify-content:space-between;gap:12px;padding:3px 4px}
+.sums .total{border-top:2px solid var(--ink);margin-top:4px;padding-top:8px;font-family:Georgia,serif;font-size:1.25rem;font-weight:700}
+.sums .adv{color:var(--accent);font-weight:600}
+.words{font-style:italic;margin:12px 0 0;color:var(--muted)}
+.notes{margin-top:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;border-top:1px dashed var(--line);padding-top:10px}
+.empty{color:var(--muted);padding:30px 0;text-align:center}
+@media(max-width:480px){.sheet{padding:20px 14px}.sheet table{font-size:.85rem}}
+@media print{
+  body{background:#fff;color:#000}
+  header.top,.desk{display:none!important}
+  main{display:block;padding:0}
+  .sheet{border:0;box-shadow:none;padding:0;background:#fff;color:#000;--ink:#000;--muted:#444;--line:#999;--accent:#1f5c46}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Quote Desk</h1>
+  <p>Fill in the left side, check the sheet, then print or save it as a PDF for your client.</p>
+</header>
+<main>
+  <section class="desk" aria-label="Quote details">
+    <div id="errors" role="alert"></div>
+    <fieldset>
+      <legend>From and to</legend>
+      <label>Your name or studio<input id="from" autocomplete="off"></label>
+      <label>Client name<input id="to" autocomplete="off"></label>
+      <label>Project title<input id="project" autocomplete="off"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Quote details</legend>
+      <div class="row">
+        <label>Quote number<input id="number" autocomplete="off"></label>
+        <label>Date<input id="date" type="date"></label>
+      </div>
+      <label>Valid for (days)<input id="valid" inputmode="numeric" autocomplete="off"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Work items</legend>
+      <div id="items"></div>
+      <button type="button" id="add">Add a line</button>
+    </fieldset>
+    <fieldset>
+      <legend>Money terms (%)</legend>
+      <div class="row3">
+        <label>Discount<input id="discount" inputmode="decimal" autocomplete="off"></label>
+        <label>Tax<input id="tax" inputmode="decimal" autocomplete="off"></label>
+        <label>Advance<input id="advance" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <label>Notes and payment details<textarea id="notes"></textarea></label>
+    </fieldset>
+    <div class="actions">
+      <button type="button" class="primary" id="print">Print or save as PDF</button>
+      <button type="button" data-demo id="demo">Load demo quote</button>
+      <button type="button" class="link" id="clear">Clear everything</button>
+    </div>
+  </section>
+  <section class="sheet" id="sheet" aria-label="Quote preview" aria-live="polite"></section>
+</main>
+<script src="logic.js"></script>
+<script>
+(function () {
+  'use strict';
+  var L = window.QuoteLogic, KEY = 'quote-desk-v1';
+  var $ = function (id) { return document.getElementById(id); };
+  var FIELDS = ['from', 'to', 'project', 'number', 'date', 'valid', 'discount', 'tax', 'advance', 'notes'];
+  var items = [];
+
+  function today() { var d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+
+  function save() {
+    try {
+      var o = { items: items }; FIELDS.forEach(function (f) { o[f] = $(f).value; });
+      localStorage.setItem(KEY, JSON.stringify(o));
+    } catch (e) { /* storage not available: fine */ }
+  }
+  function load() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (o && typeof o === 'object') { apply(o); return true; }
+    } catch (e) { /* ignore */ }
+    return false;
+  }
+  function apply(o) {
+    FIELDS.forEach(function (f) { $(f).value = o[f] == null ? '' : String(o[f]); });
+    items = Array.isArray(o.items) && o.items.length ? o.items.map(function (i) {
+      return { description: String(i.description || ''), qty: String(i.qty == null ? '' : i.qty), rate: String(i.rate == null ? '' : i.rate) };
+    }) : [{ description: '', qty: '', rate: '' }];
+    renderItems(); render();
+  }
+
+  function renderItems() {
+    var box = $('items'); box.textContent = '';
+    items.forEach(function (it, i) {
+      var d = document.createElement('div'); d.className = 'item';
+      d.innerHTML = '<label class="desc">Description<input data-k="description" autocomplete="off"></label>' +
+        '<label>Quantity<input data-k="qty" inputmode="decimal" autocomplete="off"></label>' +
+        '<label>Rate (Rs)<input data-k="rate" inputmode="decimal" autocomplete="off"></label>' +
+        '<button type="button" class="link rm">Remove line ' + (i + 1) + '</button>';
+      Array.prototype.forEach.call(d.querySelectorAll('input'), function (inp) {
+        inp.value = it[inp.getAttribute('data-k')];
+        inp.addEventListener('input', function () { it[inp.getAttribute('data-k')] = inp.value; render(); save(); });
+      });
+      d.querySelector('.rm').addEventListener('click', function () {
+        items.splice(i, 1); if (!items.length) items.push({ description: '', qty: '', rate: '' });
+        renderItems(); render(); save();
+      });
+      box.appendChild(d);
+    });
+  }
+
+  function render() {
+    var q = L.computeQuote({ items: items, discountPct: $('discount').value, taxPct: $('tax').value, advancePct: $('advance').value });
+    var err = $('errors'); err.textContent = '';
+    var show = q.errors.length && items.some(function (i) { return i.description || i.qty || i.rate; });
+    if (show) {
+      var ul = document.createElement('ul');
+      q.errors.forEach(function (m) { var li = document.createElement('li'); li.textContent = m; ul.appendChild(li); });
+      err.appendChild(ul);
+    }
+    var e = L.escapeHtml, sheet = $('sheet');
+    if (!q.lines.length) { sheet.innerHTML = '<h2>Quote</h2><p class="empty">Add a work item to see your quote here, or load the demo.</p>'; return; }
+    var date = $('date').value, until = L.addDays(date, $('valid').value);
+    var h = '<h2>Quote</h2><div class="meta"><div class="party"><b>From</b>' + e($('from').value || 'Your name') + '</div>' +
+      '<div class="party"><b>Prepared for</b>' + e($('to').value || 'Client name') + '</div>' +
+      '<div><b>Quote no.</b>' + e($('number').value || '-') + '</div>' +
+      '<div><b>Date</b>' + e(L.formatDate(date) || '-') + '</div>' +
+      '<div><b>Valid until</b>' + e(L.formatDate(until) || '-') + '</div></div>';
+    if ($('project').value) h += '<p class="serif"><b>Project:</b> ' + e($('project').value) + '</p>';
+    h += '<table><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>';
+    q.lines.forEach(function (l) {
+      h += '<tr><td>' + e(l.description) + '</td><td class="n">' + e(l.qty) + '</td><td class="n">' + L.groupLakh(l.rate) + '</td><td class="n">' + L.groupLakh(l.total) + '</td></tr>';
+    });
+    h += '</tbody></table><div class="sums"><div><span>Subtotal</span><span>' + L.formatRs(q.subtotal) + '</span></div>';
+    if (q.discount) h += '<div><span>Discount (' + e($('discount').value) + '%)</span><span>-' + L.formatRs(q.discount) + '</span></div>';
+    if (q.tax) h += '<div><span>Tax (' + e($('tax').value) + '%)</span><span>' + L.formatRs(q.tax) + '</span></div>';
+    h += '<div class="total"><span>Total</span><span>' + L.formatRs(q.total) + '</span></div>';
+    if (q.advance) h += '<div class="adv"><span>Advance to start</span><span>' + L.formatRs(q.advance) + '</span></div><div><span>Balance on delivery</span><span>' + L.formatRs(q.balance) + '</span></div>';
+    h += '</div><p class="words">' + e(L.rupeesInWords(q.total)) + '</p>';
+    if ($('notes').value.trim()) h += '<div class="notes">' + e($('notes').value) + '</div>';
+    sheet.innerHTML = h;
+  }
+
+  FIELDS.forEach(function (f) { $(f).addEventListener('input', function () { render(); save(); }); });
+  $('add').addEventListener('click', function () { items.push({ description: '', qty: '', rate: '' }); renderItems(); save(); var ins = $('items').querySelectorAll('.desc input'); ins[ins.length - 1].focus(); });
+  $('print').addEventListener('click', function () {
+    var q = L.computeQuote({ items: items, discountPct: $('discount').value, taxPct: $('tax').value, advancePct: $('advance').value });
+    if (!q.ok) { render(); var err = $('errors'); if (!err.firstChild) err.textContent = q.errors[0]; err.scrollIntoView({ block: 'center' }); return; }
+    window.print();
+  });
+  $('clear').addEventListener('click', function () {
+    apply({ date: today(), valid: '15' }); save();
+  });
+  $('demo').addEventListener('click', function () {
+    apply({
+      from: 'Noor Design Studio, Lahore', to: 'Bismillah Sweets and Bakers, Karachi (fictional)', project: 'Shop signboard and menu redesign',
+      number: 'Q-2026-014', date: today(), valid: '15', discount: '10', tax: '16', advance: '50',
+      notes: 'Payment by bank transfer. 50% advance to start, balance on delivery of final files.\nTwo rounds of changes included.',
+      items: [
+        { description: 'Logo refresh', qty: '1', rate: '35000' },
+        { description: 'Signboard artwork', qty: '2', rate: '12500' },
+        { description: 'Menu card design (pages)', qty: '4', rate: '6000' },
+        { description: 'Extra revision round', qty: '2', rate: '2500' }
+      ]
+    });
+    save();
+  });
+
+  if (!load()) apply({ date: today(), valid: '15' });
+})();
+</script>
+</body>
+</html>
