@@ -1,58 +1,58 @@
 {
- "date": "2026-12-07 11:44 UTC",
- "listings": 349,
+ "date": "2026-12-08 13:24 UTC",
+ "listings": 373,
  "sources": {
-  "Remotive": 14,
-  "RemoteOK": 99,
+  "Remotive": 15,
+  "RemoteOK": 100,
   "Jobicy": 50,
-  "Arbeitnow (remote)": 9,
-  "Hacker News": 177
+  "Arbeitnow (remote)": 17,
+  "Hacker News": 191
  },
  "demand": [
   {
    "skill": "Python",
-   "jobs": 83,
-   "share": 23.8
-  },
-  {
-   "skill": "React / web apps",
-   "jobs": 76,
-   "share": 21.8
+   "jobs": 77,
+   "share": 20.6
   },
   {
    "skill": "LLM / prompt engineering",
-   "jobs": 66,
-   "share": 18.9
+   "jobs": 73,
+   "share": 19.6
   },
   {
-   "skill": "Data analysis / SQL",
-   "jobs": 52,
-   "share": 14.9
+   "skill": "React / web apps",
+   "jobs": 72,
+   "share": 19.3
   },
   {
    "skill": "Dashboards & reporting",
-   "jobs": 51,
-   "share": 14.6
+   "jobs": 57,
+   "share": 15.3
+  },
+  {
+   "skill": "Data analysis / SQL",
+   "jobs": 50,
+   "share": 13.4
   },
   {
    "skill": "AI chatbots & assistants",
-   "jobs": 43,
-   "share": 12.3
+   "jobs": 49,
+   "share": 13.1
   },
   {
    "skill": "Excel & Google Sheets",
-   "jobs": 26,
-   "share": 7.4
+   "jobs": 34,
+   "share": 9.1
   },
   {
    "skill": "Workflow automation",
    "jobs": 15,
-   "share": 4.3
+   "share": 4.0
   },
   {
    "skill": "E-commerce / Shopify",
    "jobs": 15,
-   "share": 4.3
+   "share": 4.0
   },
   {
    "skill": "Web scraping & data extraction",
@@ -62,28 +62,28 @@
  ],
  "ideas": [
   {
-   "slug": "quote-builder",
-   "idea": "Quote builder for freelancers: scope, price, print-ready PDF",
-   "skill": "React / web apps",
-   "jobs": 76
-  },
-  {
    "slug": "prompt-tester",
    "idea": "Prompt template tester: variables, versions and a checklist score for business prompts",
    "skill": "LLM / prompt engineering",
-   "jobs": 66
+   "jobs": 73
   },
   {
-   "slug": "sql-playground",
-   "idea": "SQL playground on your own CSV, running fully in the browser",
-   "skill": "Data analysis / SQL",
-   "jobs": 52
+   "slug": "quote-builder",
+   "idea": "Quote builder for freelancers: scope, price, print-ready PDF",
+   "skill": "React / web apps",
+   "jobs": 72
   },
   {
    "slug": "csv-dashboard",
    "idea": "Instant CSV dashboard: drop a file, get KPIs, trends and charts in the browser",
    "skill": "Dashboards & reporting",
-   "jobs": 51
+   "jobs": 57
+  },
+  {
+   "slug": "sql-playground",
+   "idea": "SQL playground on your own CSV, running fully in the browser",
+   "skill": "Data analysis / SQL",
+   "jobs": 50
   }
  ]
 }
