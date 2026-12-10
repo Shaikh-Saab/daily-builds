@@ -1,89 +1,89 @@
 {
- "date": "2026-12-09 15:03 UTC",
- "listings": 388,
+ "date": "2026-12-10 16:58 UTC",
+ "listings": 389,
  "sources": {
-  "Remotive": 13,
+  "Remotive": 14,
   "RemoteOK": 100,
   "Jobicy": 50,
-  "Arbeitnow (remote)": 28,
-  "Hacker News": 197
+  "Arbeitnow (remote)": 15,
+  "Hacker News": 210
  },
  "demand": [
   {
    "skill": "Python",
-   "jobs": 84,
-   "share": 21.6
-  },
-  {
-   "skill": "LLM / prompt engineering",
-   "jobs": 76,
-   "share": 19.6
+   "jobs": 83,
+   "share": 21.3
   },
   {
    "skill": "React / web apps",
-   "jobs": 76,
-   "share": 19.6
+   "jobs": 79,
+   "share": 20.3
+  },
+  {
+   "skill": "LLM / prompt engineering",
+   "jobs": 72,
+   "share": 18.5
   },
   {
    "skill": "Dashboards & reporting",
-   "jobs": 63,
-   "share": 16.2
-  },
-  {
-   "skill": "AI chatbots & assistants",
-   "jobs": 51,
-   "share": 13.1
+   "jobs": 61,
+   "share": 15.7
   },
   {
    "skill": "Data analysis / SQL",
-   "jobs": 48,
-   "share": 12.4
+   "jobs": 43,
+   "share": 11.1
+  },
+  {
+   "skill": "AI chatbots & assistants",
+   "jobs": 40,
+   "share": 10.3
   },
   {
    "skill": "Excel & Google Sheets",
-   "jobs": 34,
-   "share": 8.8
-  },
-  {
-   "skill": "Workflow automation",
-   "jobs": 16,
-   "share": 4.1
+   "jobs": 33,
+   "share": 8.5
   },
   {
    "skill": "E-commerce / Shopify",
-   "jobs": 12,
-   "share": 3.1
+   "jobs": 18,
+   "share": 4.6
+  },
+  {
+   "skill": "Workflow automation",
+   "jobs": 11,
+   "share": 2.8
   },
   {
    "skill": "Web scraping & data extraction",
-   "jobs": 5,
-   "share": 1.3
+   "jobs": 1,
+   "share": 0.3
   }
  ],
  "ideas": [
   {
-   "slug": "prompt-tester",
-   "idea": "Prompt template tester: variables, versions and a checklist score for business prompts",
-   "skill": "LLM / prompt engineering",
-   "jobs": 76
-  },
-  {
    "slug": "quote-builder",
    "idea": "Quote builder for freelancers: scope, price, print-ready PDF",
    "skill": "React / web apps",
-   "jobs": 76
+   "jobs": 79
+  },
+  {
+   "slug": "prompt-tester",
+   "idea": "Prompt template tester: variables, versions and a checklist score for business prompts",
+   "skill": "LLM / prompt engineering",
+   "jobs": 72
   },
   {
    "slug": "csv-dashboard",
    "idea": "Instant CSV dashboard: drop a file, get KPIs, trends and charts in the browser",
    "skill": "Dashboards & reporting",
-   "jobs": 63
+   "jobs": 61
   },
   {
-   "slug": "faq-answer-finder",
-   "idea": "FAQ answer finder: paste a store's policies, get answers that quote the exact source line",
-   "skill": "AI chatbots & assistants",
-   "jobs": 51
+   "slug": "sql-playground",
+   "idea": "SQL playground on your own CSV, running fully in the browser",
+   "skill": "Data analysis / SQL",
+   "jobs": 43
   }
  ]
 }
