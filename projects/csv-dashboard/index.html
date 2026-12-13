@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Sheet Dashboard</title>
+<style>
+:root{--bg:#f4efe3;--paper:#fffdf6;--ink:#1d2a24;--mute:#5d675f;--rule:#cfc8b4;--accent:#1f6b4f;--accent2:#b5532a;--bar:#1f6b4f;--bar2:#b5532a;--err:#9b1c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#141a17;--paper:#1c2420;--ink:#ece8da;--mute:#a3ab9f;--rule:#37423b;--accent:#6fcf9f;--accent2:#f08a5d;--bar:#6fcf9f;--bar2:#f08a5d;--err:#ff8e8e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,'Times New Roman',serif}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.9rem;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 20px}
+.sheet{background:var(--paper);border:1px solid var(--rule);border-left:6px solid var(--accent);padding:16px;margin-bottom:20px}
+label,.lab{font:600 .78rem/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);display:block;margin-bottom:6px}
+textarea{width:100%;min-height:110px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);padding:10px;font:.85rem/1.4 ui-monospace,Menlo,monospace;resize:vertical}
+select,input[type=file]{font:1rem system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);padding:8px;max-width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:end}
+.row>div{flex:1 1 160px;min-width:0}
+select{width:100%}
+button{font:600 1rem system-ui,sans-serif;padding:10px 16px;border:2px solid var(--accent);background:var(--accent);color:var(--paper);cursor:pointer;min-height:44px}
+button.alt{background:transparent;color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+#msg{margin:12px 0 0;font:.95rem system-ui,sans-serif;min-height:1.4em}
+#msg.err{color:var(--err)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--rule);background:var(--paper);margin-bottom:20px}
+.kpi{padding:14px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 -1px -1px 0}
+.kpi b{display:block;font:700 1.15rem/1.3 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.kpi span{font:.78rem system-ui,sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.up{color:var(--accent)}.down{color:var(--accent2)}
+h2{font-size:1.15rem;margin:0 0 10px}
+.chart{overflow-x:auto}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--mute);font:11px system-ui,sans-serif}
+.cats{list-style:none;margin:0;padding:0}
+.cats li{display:grid;grid-template-columns:minmax(80px,30%) 1fr 96px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dotted var(--rule);font-family:system-ui,sans-serif;font-size:.92rem}
+.cats .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cats .t{height:12px;background:var(--bg)}.cats .t i{display:block;height:100%;background:var(--bar2)}
+.cats .v{text-align:right;font-family:ui-monospace,Menlo,monospace;font-size:.85rem}
+.note{font:.85rem system-ui,sans-serif;color:var(--mute)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Sales Sheet Dashboard</h1>
+<p class="sub">Paste or open a CSV of sales or expenses. Nothing leaves your computer.</p>
+
+<section class="sheet" aria-label="Input">
+  <label for="csv">CSV text</label>
+  <textarea id="csv" spellcheck="false" placeholder="Date,Product,Amount&#10;01/03/2026,Lawn suit,4500"></textarea>
+  <div class="row">
+    <div><label for="file">Or open a file</label><input id="file" type="file" accept=".csv,.txt,text/csv"></div>
+    <div><label for="cDate">Date column</label><select id="cDate"></select></div>
+    <div><label for="cVal">Amount column</label><select id="cVal"></select></div>
+    <div><label for="cCat">Group by</label><select id="cCat"></select></div>
+  </div>
+  <div class="row">
+    <button id="go" type="button">Build dashboard</button>
+    <button id="demo" class="alt" type="button" data-demo>Load demo data</button>
+  </div>
+  <p id="msg" role="status" aria-live="polite"></p>
+</section>
+
+<div id="out" hidden>
+  <div class="kpis" id="kpis"></div>
+  <section class="sheet" id="trendBox" aria-label="Monthly trend"><h2>Monthly total</h2><div class="chart" id="trend"></div></section>
+  <section class="sheet" id="catBox" aria-label="Top groups"><h2 id="catTitle">Top groups</h2><ul class="cats" id="cats"></ul></section>
+  <p class="note" id="note"></p>
+</div>
+</div>
+<script src="logic.js"></script>
+<script>
+(function(){
+  var L = CsvLogic, $ = function(id){return document.getElementById(id);};
+  var parsed = null;
+  var DEMO = 'Date,Product,Customer city,Amount\n';
+  (function(){
+    var items=[['Lawn suit',4500],['Cotton kurta',2800],['Dupatta',1200],['Khussa',3200],['Shawl',6500]],
+        cities=['Lahore','Karachi','Faisalabad','Multan'],s=7,lines=[];
+    function rnd(){s=(s*9301+49297)%233280;return s/233280;}
+    for(var m=1;m<=8;m++){var n=14+Math.floor(rnd()*6)+(m>6?5:0);
+      for(var i=0;i<n;i++){var it=items[Math.floor(rnd()*items.length)],d=1+Math.floor(rnd()*28),q=1+Math.floor(rnd()*3);
+        lines.push((d<10?'0':'')+d+'/'+(m<10?'0':'')+m+'/2026,'+it[0]+','+cities[Math.floor(rnd()*4)]+','+it[1]*q);}}
+    DEMO += lines.join('\n');
+  })();
+
+  function fill(sel, headers, idx, none){
+    var h = none ? '<option value="-1">' + L.esc(none) + '</option>' : '';
+    headers.forEach(function(x,i){h += '<option value="'+i+'"'+(i===idx?' selected':'')+'>'+L.esc(x)+'</option>';});
+    sel.innerHTML = h;
+    if(none && idx<0) sel.value='-1';
+  }
+  function say(t, err){var m=$('msg');m.textContent=t;m.className=err?'err':'';}
+
+  function load(){
+    parsed = L.parseCSV($('csv').value);
+    if(!parsed.headers.length || !parsed.rows.length){ say('Add a CSV with a header row and at least one data row.', true); $('out').hidden=true; return false; }
+    var c = L.detectColumns(parsed.headers, parsed.rows);
+    fill($('cDate'), parsed.headers, c.date, 'None');
+    fill($('cVal'), parsed.headers, c.value);
+    fill($('cCat'), parsed.headers, c.category, 'None');
+    if(c.value<0){ say('No column looks like numbers. Pick the amount column yourself, then build again.', true); }
+    return true;
+  }
+
+  function build(){
+    if(!parsed || !$('cVal').options.length){ if(!load()) return; }
+    var o = {date:+$('cDate').value, value:+$('cVal').value, category:+$('cCat').value};
+    var s = L.summarise(parsed.rows, o);
+    if(!s.rows){ say('No numbers found in "'+parsed.headers[o.value]+'". Pick a different amount column.', true); $('out').hidden=true; return; }
+    say(s.skipped ? s.skipped+' row(s) had no readable number and were skipped.' : 'Built from '+s.rows+' rows.', false);
+    render(s, o);
+  }
+
+  function render(s, o){
+    var k = [['Total', L.fmtRs(s.total).replace(' ','\u00a0')], ['Rows', s.rows], ['Average per row', L.fmtRs(s.average)], ['Largest single row', L.fmtRs(s.max)]];
+    if(s.bestMonth) k.push(['Best month', L.monthLabel(s.bestMonth.key)+' · '+L.fmtRs(s.bestMonth.total)]);
+    if(s.lastMonthChange!==null) k.push(['Last month vs before', '<span class="'+(s.lastMonthChange>=0?'up':'down')+'" style="font:inherit;text-transform:none;letter-spacing:0;color:inherit">'+(s.lastMonthChange>=0?'+':'')+s.lastMonthChange+'%</span>']);
+    $('kpis').innerHTML = k.map(function(x){return '<div class="kpi"><b>'+(typeof x[1]==='string'&&x[1].indexOf('<span')===0?x[1]:L.esc(x[1]))+'</b><span>'+L.esc(x[0])+'</span></div>';}).join('');
+    $('trendBox').hidden = s.months.length<1;
+    if(s.months.length) $('trend').innerHTML = chart(s.months);
+    $('catBox').hidden = !s.categories.length;
+    if(s.categories.length){
+      $('catTitle').textContent = 'Top '+Math.min(8,s.categories.length)+' by '+parsed.headers[o.category];
+      var top = s.categories.slice(0,8), mx = Math.max.apply(null, top.map(function(c){return Math.abs(c.total);}))||1;
+      $('cats').innerHTML = top.map(function(c){return '<li><span class="n" title="'+L.esc(c.key)+'">'+L.esc(c.key)+'</span><span class="t"><i style="width:'+Math.max(2,Math.abs(c.total)/mx*100)+'%"></i></span><span class="v">'+L.esc(L.fmtRs(c.total))+'</span></li>';}).join('');
+      $('note').textContent = s.categories[0].key+' makes up '+s.topShare+'% of the total.';
+    } else $('note').textContent = '';
+    $('out').hidden = false;
+  }
+
+  function chart(ms){
+    var W=640,H=240,pl=8,pb=26,pt=22,n=ms.length,mx=Math.max.apply(null,ms.map(function(m){return m.total;}))||1,
+        bw=(W-pl*2)/n, g='';
+    ms.forEach(function(m,i){
+      var h=Math.max(1,Math.max(0,m.total)/mx*(H-pb-pt)), x=pl+i*bw+bw*.15, y=H-pb-h;
+      g+='<rect x="'+x+'" y="'+y+'" width="'+bw*.7+'" height="'+h+'" fill="var(--bar)"><title>'+L.esc(L.monthLabel(m.key)+': '+L.fmtRs(m.total))+'</title></rect>';
+      g+='<text x="'+(x+bw*.35)+'" y="'+(H-8)+'" text-anchor="middle">'+L.esc(L.monthLabel(m.key))+'</text>';
+      if(n<=10) g+='<text x="'+(x+bw*.35)+'" y="'+(y-5)+'" text-anchor="middle">'+L.esc(L.fmtRs(m.total).replace('Rs ',''))+'</text>';
+    });
+    return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Bar chart of monthly totals">'+g+'<line x1="0" x2="'+W+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="var(--rule)"/></svg>';
+  }
+
+  $('go').addEventListener('click', function(){ if(!parsed || $('csv').value!==parsed.src){ if(!load()) return; parsed.src=$('csv').value; } build(); });
+  $('demo').addEventListener('click', function(){ $('csv').value = DEMO; if(load()){ parsed.src=DEMO; build(); } });
+  $('csv').addEventListener('input', function(){ parsed=null; });
+  $('file').addEventListener('change', function(e){
+    var f = e.target.files[0]; if(!f) return;
+    if(f.size > 5*1024*1024){ say('That file is over 5 MB. Please use a smaller export.', true); return; }
+    var r = new FileReader();
+    r.onload = function(){ $('csv').value = r.result; parsed=null; if(load()){ parsed.src=$('csv').value; build(); } };
+    r.onerror = function(){ say('Could not read that file.', true); };
+    r.readAsText(f);
+  });
+})();
+</script>
+</body>
+</html>
