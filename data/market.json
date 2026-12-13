@@ -1,89 +1,89 @@
 {
- "date": "2026-12-12 16:59 UTC",
- "listings": 401,
+ "date": "2026-12-13 16:11 UTC",
+ "listings": 405,
  "sources": {
   "Remotive": 12,
   "RemoteOK": 100,
   "Jobicy": 50,
-  "Arbeitnow (remote)": 17,
+  "Arbeitnow (remote)": 21,
   "Hacker News": 222
  },
  "demand": [
   {
    "skill": "React / web apps",
-   "jobs": 88,
-   "share": 21.9
+   "jobs": 81,
+   "share": 20.0
   },
   {
    "skill": "Python",
-   "jobs": 87,
-   "share": 21.7
+   "jobs": 78,
+   "share": 19.3
   },
   {
    "skill": "LLM / prompt engineering",
-   "jobs": 77,
-   "share": 19.2
+   "jobs": 67,
+   "share": 16.5
   },
   {
    "skill": "Dashboards & reporting",
-   "jobs": 64,
-   "share": 16.0
-  },
-  {
-   "skill": "Data analysis / SQL",
-   "jobs": 54,
-   "share": 13.5
+   "jobs": 52,
+   "share": 12.8
   },
   {
    "skill": "AI chatbots & assistants",
-   "jobs": 44,
-   "share": 11.0
+   "jobs": 42,
+   "share": 10.4
+  },
+  {
+   "skill": "Data analysis / SQL",
+   "jobs": 40,
+   "share": 9.9
   },
   {
    "skill": "Excel & Google Sheets",
    "jobs": 28,
-   "share": 7.0
+   "share": 6.9
   },
   {
    "skill": "E-commerce / Shopify",
-   "jobs": 19,
-   "share": 4.7
+   "jobs": 22,
+   "share": 5.4
   },
   {
    "skill": "Workflow automation",
-   "jobs": 9,
-   "share": 2.2
+   "jobs": 11,
+   "share": 2.7
   },
   {
    "skill": "Web scraping & data extraction",
-   "jobs": 3,
-   "share": 0.7
+   "jobs": 1,
+   "share": 0.2
   }
  ],
  "ideas": [
   {
-   "slug": "quote-builder",
-   "idea": "Quote builder for freelancers: scope, price, print-ready PDF",
+   "slug": "booking-planner",
+   "idea": "Appointment planner for clinics and salons with clash detection",
    "skill": "React / web apps",
-   "jobs": 88
+   "jobs": 81
   },
   {
    "slug": "prompt-tester",
    "idea": "Prompt template tester: variables, versions and a checklist score for business prompts",
    "skill": "LLM / prompt engineering",
-   "jobs": 77
+   "jobs": 67
   },
   {
    "slug": "csv-dashboard",
    "idea": "Instant CSV dashboard: drop a file, get KPIs, trends and charts in the browser",
    "skill": "Dashboards & reporting",
-   "jobs": 64
+   "jobs": 52
   },
   {
-   "slug": "sql-playground",
-   "idea": "SQL playground on your own CSV, running fully in the browser",
-   "skill": "Data analysis / SQL",
-   "jobs": 54
+   "slug": "faq-answer-finder",
+   "idea": "FAQ answer finder: paste a store's policies, get answers that quote the exact source line",
+   "skill": "AI chatbots & assistants",
+   "jobs": 42
   }
  ]
 }
