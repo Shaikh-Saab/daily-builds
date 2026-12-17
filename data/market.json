@@ -1,63 +1,63 @@
 {
- "date": "2026-12-16 13:34 UTC",
- "listings": 429,
+ "date": "2026-12-17 08:35 UTC",
+ "listings": 415,
  "sources": {
   "Remotive": 12,
   "RemoteOK": 100,
   "Jobicy": 50,
-  "Arbeitnow (remote)": 35,
-  "Hacker News": 232
+  "Arbeitnow (remote)": 19,
+  "Hacker News": 234
  },
  "demand": [
   {
+   "skill": "Python",
+   "jobs": 89,
+   "share": 21.4
+  },
+  {
    "skill": "React / web apps",
-   "jobs": 91,
+   "jobs": 88,
    "share": 21.2
   },
   {
-   "skill": "Python",
-   "jobs": 88,
-   "share": 20.5
-  },
-  {
    "skill": "LLM / prompt engineering",
-   "jobs": 73,
-   "share": 17.0
+   "jobs": 71,
+   "share": 17.1
   },
   {
    "skill": "Dashboards & reporting",
-   "jobs": 58,
-   "share": 13.5
+   "jobs": 53,
+   "share": 12.8
   },
   {
    "skill": "AI chatbots & assistants",
-   "jobs": 44,
-   "share": 10.3
+   "jobs": 47,
+   "share": 11.3
   },
   {
    "skill": "Data analysis / SQL",
-   "jobs": 33,
-   "share": 7.7
+   "jobs": 39,
+   "share": 9.4
   },
   {
    "skill": "Excel & Google Sheets",
-   "jobs": 29,
-   "share": 6.8
-  },
-  {
-   "skill": "E-commerce / Shopify",
-   "jobs": 15,
-   "share": 3.5
+   "jobs": 36,
+   "share": 8.7
   },
   {
    "skill": "Workflow automation",
-   "jobs": 13,
-   "share": 3.0
+   "jobs": 12,
+   "share": 2.9
+  },
+  {
+   "skill": "E-commerce / Shopify",
+   "jobs": 12,
+   "share": 2.9
   },
   {
    "skill": "Web scraping & data extraction",
-   "jobs": 2,
-   "share": 0.5
+   "jobs": 1,
+   "share": 0.2
   }
  ],
  "ideas": [
@@ -65,25 +65,25 @@
    "slug": "booking-planner",
    "idea": "Appointment planner for clinics and salons with clash detection",
    "skill": "React / web apps",
-   "jobs": 91
+   "jobs": 88
   },
   {
    "slug": "prompt-tester",
    "idea": "Prompt template tester: variables, versions and a checklist score for business prompts",
    "skill": "LLM / prompt engineering",
-   "jobs": 73
+   "jobs": 71
   },
   {
    "slug": "csv-dashboard",
    "idea": "Instant CSV dashboard: drop a file, get KPIs, trends and charts in the browser",
    "skill": "Dashboards & reporting",
-   "jobs": 58
+   "jobs": 53
   },
   {
    "slug": "faq-answer-finder",
    "idea": "FAQ answer finder: paste a store's policies, get answers that quote the exact source line",
    "skill": "AI chatbots & assistants",
-   "jobs": 44
+   "jobs": 47
   }
  ]
 }
