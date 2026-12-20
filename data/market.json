@@ -1,48 +1,48 @@
 {
- "date": "2026-12-19 08:03 UTC",
- "listings": 411,
+ "date": "2026-12-20 08:21 UTC",
+ "listings": 415,
  "sources": {
   "Remotive": 13,
   "RemoteOK": 99,
   "Jobicy": 50,
-  "Arbeitnow (remote)": 19,
-  "Hacker News": 230
+  "Arbeitnow (remote)": 24,
+  "Hacker News": 229
  },
  "demand": [
   {
-   "skill": "Python",
-   "jobs": 92,
-   "share": 22.4
+   "skill": "React / web apps",
+   "jobs": 90,
+   "share": 21.7
   },
   {
-   "skill": "React / web apps",
-   "jobs": 92,
-   "share": 22.4
+   "skill": "Python",
+   "jobs": 79,
+   "share": 19.0
   },
   {
    "skill": "LLM / prompt engineering",
    "jobs": 66,
-   "share": 16.1
+   "share": 15.9
   },
   {
    "skill": "Dashboards & reporting",
-   "jobs": 52,
-   "share": 12.7
+   "jobs": 63,
+   "share": 15.2
   },
   {
    "skill": "AI chatbots & assistants",
-   "jobs": 49,
-   "share": 11.9
+   "jobs": 48,
+   "share": 11.6
   },
   {
    "skill": "Data analysis / SQL",
-   "jobs": 37,
-   "share": 9.0
+   "jobs": 41,
+   "share": 9.9
   },
   {
    "skill": "Excel & Google Sheets",
-   "jobs": 31,
-   "share": 7.5
+   "jobs": 35,
+   "share": 8.4
   },
   {
    "skill": "E-commerce / Shopify",
@@ -56,8 +56,8 @@
   },
   {
    "skill": "Web scraping & data extraction",
-   "jobs": 1,
-   "share": 0.2
+   "jobs": 2,
+   "share": 0.5
   }
  ],
  "ideas": [
@@ -65,7 +65,7 @@
    "slug": "booking-planner",
    "idea": "Appointment planner for clinics and salons with clash detection",
    "skill": "React / web apps",
-   "jobs": 92
+   "jobs": 90
   },
   {
    "slug": "prompt-tester",
@@ -77,13 +77,13 @@
    "slug": "csv-dashboard",
    "idea": "Instant CSV dashboard: drop a file, get KPIs, trends and charts in the browser",
    "skill": "Dashboards & reporting",
-   "jobs": 52
+   "jobs": 63
   },
   {
    "slug": "faq-answer-finder",
    "idea": "FAQ answer finder: paste a store's policies, get answers that quote the exact source line",
    "skill": "AI chatbots & assistants",
-   "jobs": 49
+   "jobs": 48
   }
  ]
 }
