@@ -1,63 +1,63 @@
 {
- "date": "2026-12-23 08:53 UTC",
- "listings": 412,
+ "date": "2026-12-24 08:58 UTC",
+ "listings": 398,
  "sources": {
-  "Remotive": 13,
+  "Remotive": 12,
   "RemoteOK": 100,
   "Jobicy": 50,
-  "Arbeitnow (remote)": 21,
-  "Hacker News": 228
+  "Arbeitnow (remote)": 10,
+  "Hacker News": 226
  },
  "demand": [
   {
+   "skill": "Python",
+   "jobs": 101,
+   "share": 25.4
+  },
+  {
    "skill": "React / web apps",
-   "jobs": 88,
+   "jobs": 85,
    "share": 21.4
   },
   {
-   "skill": "Python",
-   "jobs": 86,
-   "share": 20.9
-  },
-  {
    "skill": "LLM / prompt engineering",
-   "jobs": 73,
-   "share": 17.7
+   "jobs": 74,
+   "share": 18.6
   },
   {
    "skill": "Dashboards & reporting",
-   "jobs": 71,
-   "share": 17.2
-  },
-  {
-   "skill": "Data analysis / SQL",
-   "jobs": 49,
-   "share": 11.9
+   "jobs": 54,
+   "share": 13.6
   },
   {
    "skill": "AI chatbots & assistants",
-   "jobs": 42,
-   "share": 10.2
+   "jobs": 46,
+   "share": 11.6
+  },
+  {
+   "skill": "Data analysis / SQL",
+   "jobs": 44,
+   "share": 11.1
   },
   {
    "skill": "Excel & Google Sheets",
-   "jobs": 39,
-   "share": 9.5
-  },
-  {
-   "skill": "Workflow automation",
-   "jobs": 11,
-   "share": 2.7
+   "jobs": 30,
+   "share": 7.5
   },
   {
    "skill": "E-commerce / Shopify",
-   "jobs": 10,
-   "share": 2.4
+   "jobs": 13,
+   "share": 3.3
+  },
+  {
+   "skill": "Workflow automation",
+   "jobs": 12,
+   "share": 3.0
   },
   {
    "skill": "Web scraping & data extraction",
-   "jobs": 1,
-   "share": 0.2
+   "jobs": 2,
+   "share": 0.5
   }
  ],
  "ideas": [
@@ -65,25 +65,25 @@
    "slug": "booking-planner",
    "idea": "Appointment planner for clinics and salons with clash detection",
    "skill": "React / web apps",
-   "jobs": 88
+   "jobs": 85
   },
   {
    "slug": "prompt-tester",
    "idea": "Prompt template tester: variables, versions and a checklist score for business prompts",
    "skill": "LLM / prompt engineering",
-   "jobs": 73
+   "jobs": 74
   },
   {
    "slug": "csv-dashboard",
    "idea": "Instant CSV dashboard: drop a file, get KPIs, trends and charts in the browser",
    "skill": "Dashboards & reporting",
-   "jobs": 71
+   "jobs": 54
   },
   {
-   "slug": "sql-playground",
-   "idea": "SQL playground on your own CSV, running fully in the browser",
-   "skill": "Data analysis / SQL",
-   "jobs": 49
+   "slug": "faq-answer-finder",
+   "idea": "FAQ answer finder: paste a store's policies, get answers that quote the exact source line",
+   "skill": "AI chatbots & assistants",
+   "jobs": 46
   }
  ]
 }
