@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Bench</title>
+<style>
+:root{--bg:#f3efe4;--panel:#fbf9f2;--ink:#1d2a24;--mute:#5d6b63;--line:#cfc8b4;--accent:#1f6b4f;--accent-ink:#fff;--ok:#1f6b4f;--bad:#a63a2a;--warn:#9a6a10;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#14191a;--panel:#1c2324;--ink:#e8ede6;--mute:#9db0a5;--line:#34423d;--accent:#58c79a;--accent-ink:#0d1a14;--ok:#58c79a;--bad:#ff8c78;--warn:#e5b45a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:16px}
+header{border-bottom:3px double var(--line);padding:8px 0 14px;margin-bottom:16px}
+h1{font:700 1.7rem/1.1 var(--mono);margin:0 0 6px;letter-spacing:-.02em}
+h2{font:700 .8rem/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;margin:0 0 8px;color:var(--mute)}
+p{margin:0 0 8px}
+.lead{color:var(--mute);max-width:60ch}
+label{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+textarea,input[type=text],input[type=number]{width:100%;font:.9rem/1.45 var(--mono);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px}
+textarea{min-height:150px;resize:vertical}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:12px;margin-bottom:16px;min-width:0}
+.sheet.a{border-top:5px solid var(--mute)}.sheet.b{border-top:5px solid var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+button{font:600 .9rem var(--mono);padding:10px 14px;min-height:44px;border-radius:4px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:hover{filter:brightness(1.1)}
+.msg{color:var(--bad);font-size:.9rem;min-height:1.3em;margin-top:6px}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big{font:700 3rem/1 var(--mono)}
+.grade{font:700 .9rem var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--accent)}
+ul.checks{list-style:none;margin:0;padding:0}
+ul.checks li{padding:6px 0;border-top:1px dashed var(--line);display:grid;grid-template-columns:5.5ch 1fr;gap:8px;font-size:.92rem}
+.tag{font:700 .75rem var(--mono);padding-top:3px}
+.pass .tag{color:var(--ok)}.fail .tag{color:var(--bad)}
+.hint{display:block;color:var(--mute);font-size:.82rem}
+.verdict{font:700 1.15rem/1.3 var(--mono);border:2px solid var(--ink);padding:10px 12px;margin-bottom:16px;background:var(--panel)}
+table{margin-bottom:14px;width:100%;border-collapse:collapse;font-size:.88rem;display:block;overflow-x:auto}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+pre{white-space:pre-wrap;word-break:break-word;font:.82rem/1.45 var(--mono);background:var(--bg);border:1px solid var(--line);padding:8px;border-radius:4px;max-height:220px;overflow:auto;margin:6px 0}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;font-size:.88rem}
+.small{font-size:.82rem;color:var(--mute)}
+footer{color:var(--mute);font-size:.82rem;border-top:3px double var(--line);padding-top:10px;margin-top:8px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.big{font-size:2.4rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Prompt Bench</h1>
+<p class="lead">Write two versions of an AI prompt with <code>{{variables}}</code>, fill them with real test cases, and see which one scores higher on a plain checklist. Everything stays in your browser.</p>
+</header>
+
+<main>
+<div class="cols">
+<section class="sheet a" aria-labelledby="ha">
+<h2 id="ha">Version A</h2>
+<label for="ta">Prompt template</label>
+<textarea id="ta" spellcheck="false" placeholder="Write a reply to {{customer}} about {{problem}}."></textarea>
+<p class="small" id="va"></p>
+</section>
+<section class="sheet b" aria-labelledby="hb">
+<h2 id="hb">Version B</h2>
+<label for="tb">Prompt template</label>
+<textarea id="tb" spellcheck="false" placeholder="You are a support agent. Write a reply to {{customer}}..."></textarea>
+<p class="small" id="vb"></p>
+</section>
+</div>
+
+<section class="sheet" aria-labelledby="hc">
+<h2 id="hc">Test cases</h2>
+<label for="cases">One block per case, a blank line between blocks. Each line is <code>name: value</code>. An optional <code>case: Label</code> line names it.</label>
+<textarea id="cases" spellcheck="false"></textarea>
+<div class="cols">
+<div><label for="req">Phrases every prompt must contain (comma separated)</label><input type="text" id="req" placeholder="Rs, 3 working days"></div>
+<div><label for="ban">Phrases a prompt must never contain</label><input type="text" id="ban" placeholder="guarantee, 100% sure"></div>
+</div>
+<div class="row">
+<button type="button" class="primary" id="run">Score both versions</button>
+<button type="button" data-demo id="demo">Load demo data</button>
+<button type="button" id="clear">Clear all</button>
+</div>
+<div class="msg" id="msg" role="alert"></div>
+</section>
+
+<div id="out" aria-live="polite"></div>
+</main>
+<footer>The checklist looks at how the prompt is written. It cannot tell you if the AI's answer will be correct, so always read a few real answers too.</footer>
+</div>
+<script src="logic.js"></script>
+<script>
+(function () {
+  'use strict';
+  var L = window.PromptLogic;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var DEMO = {
+    a: 'Write a reply to {{customer}} about their {{item}} order that is {{days}} days late.',
+    b: 'You are a polite support agent for a Lahore clothing shop.\nWrite a short email reply to a customer, {{customer}}, whose {{item}} order is {{days}} days late.\nUse a warm, friendly tone and keep it under 80 words.\nFormat: a subject line, then two short paragraphs.\nDo not promise a refund. Mention that delivery fees of Rs 250 are returned only after a complaint is checked.\nExample opening: "Dear Ali, thank you for your patience."',
+    cases: 'case: Eid suit, 3 days late\ncustomer: Ayesha Khan\nitem: lawn suit\ndays: 3\n\ncase: Wedding shawl, 9 days late\ncustomer: Bilal Ahmed\nitem: embroidered shawl\ndays: 9\n\ncase: Missing value\ncustomer: Sana Malik\nitem: dupatta',
+    req: 'Rs', ban: 'guarantee'
+  };
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function showVars() {
+    [['ta', 'va'], ['tb', 'vb']].forEach(function (p) {
+      var v = L.extractVars($(p[0]).value);
+      $(p[1]).textContent = v.length ? 'Variables found: ' + v.join(', ') : 'No {{variables}} found yet.';
+    });
+  }
+
+  function opts() { return { required: $('req').value, banned: $('ban').value }; }
+
+  function scoreCard(title, run, template) {
+    var box = el('section', 'sheet ' + (title === 'A' ? 'a' : 'b'));
+    box.appendChild(el('h2', null, 'Version ' + title + ' results'));
+    var s = el('div', 'score');
+    s.appendChild(el('span', 'big', run.average + '%'));
+    s.appendChild(el('span', 'grade', 'average over ' + run.rows.length + ' case' + (run.rows.length === 1 ? '' : 's')));
+    box.appendChild(s);
+    var bar = el('div', 'bar'); var fill = el('i'); fill.style.width = run.average + '%'; bar.appendChild(fill); box.appendChild(bar);
+    var tbl = el('table'); var hd = el('tr');
+    ['Case', 'Score', 'Grade', 'Tokens'].forEach(function (h) { hd.appendChild(el('th', null, h)); });
+    tbl.appendChild(hd);
+    run.rows.forEach(function (r) {
+      var tr = el('tr');
+      [r.label, r.score.percent + '%', r.score.grade, '~' + r.score.tokens].forEach(function (c) { tr.appendChild(el('td', null, c)); });
+      tbl.appendChild(tr);
+    });
+    box.appendChild(tbl);
+    var first = run.rows[0];
+    box.appendChild(el('h2', null, 'Checklist for "' + first.label + '"'));
+    var ul = el('ul', 'checks');
+    first.score.items.forEach(function (i) {
+      var li = el('li', i.pass ? 'pass' : 'fail');
+      li.appendChild(el('span', 'tag', i.pass ? 'PASS' : 'FIX'));
+      var d = el('div'); d.appendChild(document.createTextNode(i.label));
+      if (!i.pass && i.hint) d.appendChild(el('span', 'hint', i.hint));
+      li.appendChild(d); ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    var det = el('details'); det.appendChild(el('summary', null, 'See the filled prompts'));
+    run.rows.forEach(function (r) {
+      det.appendChild(el('p', 'small', r.label + (r.missing.length ? ' (empty: ' + r.missing.join(', ') + ')' : '')));
+      det.appendChild(el('pre', null, r.text));
+    });
+    box.appendChild(det);
+    return box;
+  }
+
+  function run() {
+    var out = $('out'), msg = $('msg');
+    out.textContent = ''; msg.textContent = '';
+    var a = $('ta').value, b = $('tb').value;
+    if (a.trim() === '' || b.trim() === '') { msg.textContent = 'Write both Version A and Version B first, or press "Load demo data".'; return; }
+    var parsed = L.parseCases($('cases').value);
+    var cases = parsed.cases;
+    var vars = L.extractVars(a).concat(L.extractVars(b));
+    if (!cases.length) {
+      if (vars.length) { msg.textContent = 'Your prompts use variables, so add at least one test case such as "customer: Ali".'; return; }
+      cases = [{ label: 'Plain prompt', values: {} }];
+    }
+    var notes = parsed.errors.slice(0, 3).join(' ');
+    var o = opts();
+    var ra = L.runCases(a, cases, o), rb = L.runCases(b, cases, o);
+    var cmp = L.compareVersions(ra.average, rb.average);
+    var v = el('div', 'verdict', cmp.winner === 'tie' ? 'Tie: both versions average ' + ra.average + '%.' : 'Version ' + cmp.winner + ' wins by ' + cmp.diff + ' points (A ' + ra.average + '%, B ' + rb.average + '%).');
+    out.appendChild(v);
+    if (notes) out.appendChild(el('p', 'msg', 'Skipped lines: ' + notes));
+    var cols = el('div', 'cols');
+    cols.appendChild(scoreCard('A', ra, a)); cols.appendChild(scoreCard('B', rb, b));
+    out.appendChild(cols);
+  }
+
+  $('run').addEventListener('click', run);
+  $('demo').addEventListener('click', function () {
+    $('ta').value = DEMO.a; $('tb').value = DEMO.b; $('cases').value = DEMO.cases;
+    $('req').value = DEMO.req; $('ban').value = DEMO.ban; showVars(); run();
+  });
+  $('clear').addEventListener('click', function () {
+    ['ta', 'tb', 'cases', 'req', 'ban'].forEach(function (i) { $(i).value = ''; });
+    $('out').textContent = ''; $('msg').textContent = ''; showVars();
+  });
+  $('ta').addEventListener('input', showVars); $('tb').addEventListener('input', showVars);
+  showVars();
+})();
+</script>
+</body>
+</html>
