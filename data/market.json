@@ -1,56 +1,56 @@
 {
- "date": "2026-12-28 09:56 UTC",
- "listings": 406,
+ "date": "2026-12-29 09:44 UTC",
+ "listings": 405,
  "sources": {
   "Remotive": 10,
   "RemoteOK": 100,
   "Jobicy": 50,
   "Arbeitnow (remote)": 21,
-  "Hacker News": 225
+  "Hacker News": 224
  },
  "demand": [
   {
    "skill": "Python",
-   "jobs": 96,
-   "share": 23.6
+   "jobs": 93,
+   "share": 23.0
   },
   {
    "skill": "React / web apps",
-   "jobs": 83,
-   "share": 20.4
+   "jobs": 81,
+   "share": 20.0
   },
   {
    "skill": "LLM / prompt engineering",
-   "jobs": 71,
-   "share": 17.5
+   "jobs": 72,
+   "share": 17.8
   },
   {
    "skill": "Dashboards & reporting",
-   "jobs": 58,
-   "share": 14.3
+   "jobs": 65,
+   "share": 16.0
   },
   {
    "skill": "AI chatbots & assistants",
-   "jobs": 54,
-   "share": 13.3
+   "jobs": 41,
+   "share": 10.1
   },
   {
    "skill": "Data analysis / SQL",
-   "jobs": 48,
-   "share": 11.8
+   "jobs": 41,
+   "share": 10.1
   },
   {
    "skill": "Excel & Google Sheets",
-   "jobs": 37,
-   "share": 9.1
-  },
-  {
-   "skill": "Workflow automation",
-   "jobs": 14,
-   "share": 3.4
+   "jobs": 34,
+   "share": 8.4
   },
   {
    "skill": "E-commerce / Shopify",
+   "jobs": 11,
+   "share": 2.7
+  },
+  {
+   "skill": "Workflow automation",
    "jobs": 10,
    "share": 2.5
   },
@@ -65,25 +65,25 @@
    "slug": "booking-planner",
    "idea": "Appointment planner for clinics and salons with clash detection",
    "skill": "React / web apps",
-   "jobs": 83
+   "jobs": 81
   },
   {
    "slug": "prompt-tester",
    "idea": "Prompt template tester: variables, versions and a checklist score for business prompts",
    "skill": "LLM / prompt engineering",
-   "jobs": 71
+   "jobs": 72
   },
   {
    "slug": "csv-dashboard",
    "idea": "Instant CSV dashboard: drop a file, get KPIs, trends and charts in the browser",
    "skill": "Dashboards & reporting",
-   "jobs": 58
+   "jobs": 65
   },
   {
    "slug": "faq-answer-finder",
    "idea": "FAQ answer finder: paste a store's policies, get answers that quote the exact source line",
    "skill": "AI chatbots & assistants",
-   "jobs": 54
+   "jobs": 41
   }
  ]
 }
