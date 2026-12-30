@@ -1,58 +1,58 @@
 {
- "date": "2026-12-29 09:44 UTC",
- "listings": 405,
+ "date": "2026-12-30 09:30 UTC",
+ "listings": 392,
  "sources": {
   "Remotive": 10,
   "RemoteOK": 100,
   "Jobicy": 50,
-  "Arbeitnow (remote)": 21,
+  "Arbeitnow (remote)": 8,
   "Hacker News": 224
  },
  "demand": [
   {
    "skill": "Python",
-   "jobs": 93,
-   "share": 23.0
+   "jobs": 99,
+   "share": 25.3
   },
   {
    "skill": "React / web apps",
-   "jobs": 81,
-   "share": 20.0
+   "jobs": 80,
+   "share": 20.4
   },
   {
    "skill": "LLM / prompt engineering",
-   "jobs": 72,
-   "share": 17.8
+   "jobs": 78,
+   "share": 19.9
   },
   {
    "skill": "Dashboards & reporting",
-   "jobs": 65,
-   "share": 16.0
+   "jobs": 53,
+   "share": 13.5
   },
   {
    "skill": "AI chatbots & assistants",
-   "jobs": 41,
-   "share": 10.1
-  },
-  {
-   "skill": "Data analysis / SQL",
-   "jobs": 41,
-   "share": 10.1
+   "jobs": 51,
+   "share": 13.0
   },
   {
    "skill": "Excel & Google Sheets",
-   "jobs": 34,
-   "share": 8.4
+   "jobs": 42,
+   "share": 10.7
+  },
+  {
+   "skill": "Data analysis / SQL",
+   "jobs": 40,
+   "share": 10.2
   },
   {
    "skill": "E-commerce / Shopify",
-   "jobs": 11,
-   "share": 2.7
+   "jobs": 26,
+   "share": 6.6
   },
   {
    "skill": "Workflow automation",
-   "jobs": 10,
-   "share": 2.5
+   "jobs": 9,
+   "share": 2.3
   },
   {
    "skill": "Web scraping & data extraction",
@@ -65,25 +65,25 @@
    "slug": "booking-planner",
    "idea": "Appointment planner for clinics and salons with clash detection",
    "skill": "React / web apps",
-   "jobs": 81
+   "jobs": 80
   },
   {
    "slug": "prompt-tester",
    "idea": "Prompt template tester: variables, versions and a checklist score for business prompts",
    "skill": "LLM / prompt engineering",
-   "jobs": 72
+   "jobs": 78
   },
   {
    "slug": "csv-dashboard",
    "idea": "Instant CSV dashboard: drop a file, get KPIs, trends and charts in the browser",
    "skill": "Dashboards & reporting",
-   "jobs": 65
+   "jobs": 53
   },
   {
    "slug": "faq-answer-finder",
    "idea": "FAQ answer finder: paste a store's policies, get answers that quote the exact source line",
    "skill": "AI chatbots & assistants",
-   "jobs": 41
+   "jobs": 51
   }
  ]
 }
