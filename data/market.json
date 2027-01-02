@@ -1,89 +1,89 @@
 {
- "date": "2027-01-01 09:54 UTC",
- "listings": 395,
+ "date": "2027-01-02 09:19 UTC",
+ "listings": 400,
  "sources": {
   "Remotive": 9,
   "RemoteOK": 100,
   "Jobicy": 50,
-  "Arbeitnow (remote)": 12,
+  "Arbeitnow (remote)": 17,
   "Hacker News": 224
  },
  "demand": [
   {
+   "skill": "LLM / prompt engineering",
+   "jobs": 87,
+   "share": 21.8
+  },
+  {
    "skill": "Python",
-   "jobs": 88,
-   "share": 22.3
+   "jobs": 86,
+   "share": 21.5
   },
   {
    "skill": "React / web apps",
-   "jobs": 79,
-   "share": 20.0
-  },
-  {
-   "skill": "LLM / prompt engineering",
-   "jobs": 76,
-   "share": 19.2
+   "jobs": 84,
+   "share": 21.0
   },
   {
    "skill": "Dashboards & reporting",
-   "jobs": 55,
-   "share": 13.9
+   "jobs": 64,
+   "share": 16.0
   },
   {
    "skill": "AI chatbots & assistants",
-   "jobs": 39,
-   "share": 9.9
-  },
-  {
-   "skill": "Data analysis / SQL",
-   "jobs": 35,
-   "share": 8.9
+   "jobs": 53,
+   "share": 13.2
   },
   {
    "skill": "Excel & Google Sheets",
-   "jobs": 30,
-   "share": 7.6
+   "jobs": 35,
+   "share": 8.8
   },
   {
-   "skill": "Workflow automation",
-   "jobs": 9,
-   "share": 2.3
+   "skill": "Data analysis / SQL",
+   "jobs": 33,
+   "share": 8.2
   },
   {
    "skill": "E-commerce / Shopify",
-   "jobs": 8,
-   "share": 2.0
+   "jobs": 15,
+   "share": 3.8
+  },
+  {
+   "skill": "Workflow automation",
+   "jobs": 11,
+   "share": 2.8
   },
   {
    "skill": "Web scraping & data extraction",
    "jobs": 1,
-   "share": 0.3
+   "share": 0.2
   }
  ],
  "ideas": [
   {
-   "slug": "booking-planner",
-   "idea": "Appointment planner for clinics and salons with clash detection",
-   "skill": "React / web apps",
-   "jobs": 79
-  },
-  {
    "slug": "prompt-tester",
    "idea": "Prompt template tester: variables, versions and a checklist score for business prompts",
    "skill": "LLM / prompt engineering",
-   "jobs": 76
+   "jobs": 87
+  },
+  {
+   "slug": "booking-planner",
+   "idea": "Appointment planner for clinics and salons with clash detection",
+   "skill": "React / web apps",
+   "jobs": 84
   },
   {
    "slug": "csv-dashboard",
    "idea": "Instant CSV dashboard: drop a file, get KPIs, trends and charts in the browser",
    "skill": "Dashboards & reporting",
-   "jobs": 55
+   "jobs": 64
   },
   {
    "slug": "faq-answer-finder",
    "idea": "FAQ answer finder: paste a store's policies, get answers that quote the exact source line",
    "skill": "AI chatbots & assistants",
-   "jobs": 39
+   "jobs": 53
   }
  ]
 }
